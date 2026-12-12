@@ -1,7 +1,11 @@
 # zsh/functions/base.zsh
-# Create Python .gitignore in current directory.
+# Create Python .gitignore in current directory (pass -f to overwrite).
 pyignore() {
-  curl -fsSL \
+  if [[ -e .gitignore && "${1:-}" != "-f" && "${1:-}" != "--force" ]]; then
+    printf "Refusing to overwrite existing .gitignore (use 'pyignore -f' to force).\n" >&2
+    return 1
+  fi
+  curl -fsSL --proto '=https' --tlsv1.2 \
     https://raw.githubusercontent.com/github/gitignore/main/Python.gitignore \
     -o .gitignore
 }

@@ -1,0 +1,45 @@
+name: Lint & Validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install zsh and shellcheck
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y zsh shellcheck
+
+      - name: Run shellcheck on bash scripts
+        run: shellcheck install scripts/bootstrap.sh scripts/doctor.sh
+
+      - name: Check bash syntax
+        run: bash -n install scripts/bootstrap.sh scripts/doctor.sh
+
+      - name: Check zsh syntax
+        run: |
+          zsh -n .zshrc .zprofile
+          for f in zsh/*/*.zsh; do
+            zsh -n "$f"
+          done
+
+      - name: Verify machine-local secrets are gitignored
+        run: |
+          git check-ignore -q zsh/local/machine.zsh
+          ! git check-ignore -q zsh/local/machine.zsh.example
+          ! git ls-files --error-unmatch zsh/local/machine.zsh >/dev/null 2>&1
+
+      - name: Run doctor checks
+        env:
+          DOTFILES_DIR: ${{ github.workspace }}
+        run: ./scripts/doctor.sh

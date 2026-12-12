@@ -1,7 +1,7 @@
 # zsh/env/darwin.zsh
 # macOS-specific defaults for interactive shells.
 alias ls='ls -G'
-alias afk="/System/Library/CoreServices/Menu\\ Extras/User.menu/Contents/Resources/CGSession -suspend"
+alias afk="pmset displaysleepnow"
 alias flush_dns="sudo killall -HUP mDNSResponder"
 alias cleanup="find . -type f -name '*.DS_Store' -ls -delete"
 

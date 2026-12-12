@@ -1,12 +1,9 @@
-# pyenv location (init happens in tools/python.zsh).
+# zsh/tools/python.zsh
 export PYENV_ROOT="${PYENV_ROOT:-$HOME/.pyenv}"
 
 # Optional: central place for language-specific env vars.
 #export WORKON_HOME="${WORKON_HOME:-$HOME/.virtualenvs}"
 export WORKON_HOME="${WORKON_HOME:-$HOME/.venv}"
-
-# zsh/tools/python.zsh
-export PYENV_ROOT="${PYENV_ROOT:-$HOME/.pyenv}"
 
 if [[ -d "$PYENV_ROOT/bin" ]]; then
   path=("$PYENV_ROOT/bin" $path)
