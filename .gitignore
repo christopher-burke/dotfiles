@@ -1,14 +1,29 @@
-# Compiled Python files
+# Machine-local Zsh overrides and secrets (keep untracked)
+zsh/local/*.zsh
+!zsh/local/*.zsh.example
+*.local
+.env
+.env.*
+!.env.example
+
+# Compiled Python files and caches
 *.pyc
+*.pyo
+__pycache__/
 
-# Folder view configuration files
+# Editor and backup files
+*~
+*.bak
+*.orig
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# macOS and Windows OS metadata
 .DS_Store
-Desktop.ini
-
-# Thumbnail cache files
 ._*
-Thumbs.db
-
-# Files that might appear on external disks
 .Spotlight-V100
-.Trasheszsh/local/machine.zsh
+.Trashes
+Desktop.ini
+Thumbs.db
